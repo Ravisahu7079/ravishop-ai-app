@@ -29,7 +29,8 @@ flowchart LR
 
     subgraph CI["CI/CD: GitHub Actions"]
         direction TB
-        S1["Gitleaks"] --> S2["flake8"] --> S4["Docker build, Trivy, Grype"] --> S5["Push to ECR"]
+        S1["Gitleaks"] --> S2["flake8"] --> S4["Docker build, Trivy, Grype"] --> S5["Push to ECR (optional)"]
+        S1 --> S6["pytest"] --> S4
         S1 --> S3["Checkov"]
     end
 
