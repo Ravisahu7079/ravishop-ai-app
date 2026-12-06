@@ -1,6 +1,6 @@
 # RaviShop AI 2026
 
-AI-driven DevOps platform: a Flask API with an AI agent (AWS Bedrock Mantle, `openai.gpt-oss-120b`) that debugs errors, checks logs, detects anomalies and triggers auto-healing, wrapped in a full CI/CD and DevSecOps pipeline.
+AI-driven DevOps platform: a Flask API with an AI agent (AWS Bedrock Mantle, `openai.gpt-oss-120b`) that debugs errors, checks logs, detects anomalies and suggests auto-healing, wrapped in a full CI/CD and DevSecOps pipeline.
 
 ## Related repositories
 
