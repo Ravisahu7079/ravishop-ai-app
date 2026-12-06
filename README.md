@@ -49,7 +49,7 @@ flowchart LR
         direction TB
         APP["Flask API container"]
         NE["Node Exporter"]
-        HEAL["Manual health-check script via cron"]
+        HEAL["self_heal.sh via cron (deployed by Ansible)"]
         HEAL -.->|restart if down| APP
     end
 
