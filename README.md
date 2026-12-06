@@ -48,7 +48,7 @@ flowchart LR
         direction TB
         APP["Flask API container"]
         NE["Node Exporter"]
-        HEAL["self_heal.sh via cron"]
+        HEAL["Manual health-check script via cron"]
         HEAL -.->|restart if down| APP
     end
 
