@@ -88,9 +88,10 @@ On every push and pull request to `main`, GitHub Actions runs:
 
 1. **Gitleaks**: secret scan
 2. **flake8**: lint (after Gitleaks)
-3. **Checkov**: IaC scan, runs in parallel (soft fail)
-4. **Docker build, Trivy, Grype**: image build and vulnerability scan (report only)
-5. **Push to ECR**: on `main` only, image tagged with the commit SHA
+3. **pytest**: unit tests (after Gitleaks)
+4. **Checkov**: IaC scan, runs in parallel (soft fail)
+5. **Docker build, Trivy, Grype**: image build and vulnerability scan (report only), runs after flake8 and pytest pass
+6. **Push to ECR**: on `main` only, image tagged with the commit SHA. Optional: runs only when the repository variable `ENABLE_ECR_PUSH` is `true` (switched off now because the AWS account is closed)
 
 ## Run locally
 
@@ -132,7 +133,7 @@ Kubernetes and Argo CD manifests are provided as configuration only and were not
 ### CI/CD pipeline (GitHub Actions)
 
 
-![CI/CD pipeline](docs/screenshots/ci%20cd%20pipeline.png)
+![CI/CD pipeline](docs/screenshots/ci-with-tests.png)
 
 
 
