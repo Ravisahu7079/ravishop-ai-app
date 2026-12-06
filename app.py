@@ -1,10 +1,11 @@
 import os
 import sys
 import logging
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'app'))  # noqa: E402
 
-from flask import Flask, jsonify, request, Response  # noqa: E402
+from flask import Flask, jsonify, request, Response, g  # noqa: E402
 from flask_cors import CORS  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST  # noqa: E402
@@ -50,6 +51,22 @@ REQUEST_LATENCY = Histogram(
 )
 
 
+@app.before_request
+def start_timer():
+    g.start_time = time.perf_counter()
+
+
+@app.after_request
+def record_metrics(response):
+    start = getattr(g, 'start_time', None)
+    # Route pattern (not raw URL) keeps the number of label values small
+    endpoint = request.url_rule.rule if request.url_rule else 'unmatched'
+    REQUEST_COUNT.labels(request.method, endpoint, str(response.status_code)).inc()
+    if start is not None:
+        REQUEST_LATENCY.labels(endpoint).observe(time.perf_counter() - start)
+    return response
+    
+
 @app.route('/health', methods=['GET'])
 def health():
     logger.info('Health check requested')
@@ -87,11 +104,9 @@ def ask():
     data = request.get_json()
     query = data.get('query', '')
     if not query:
-        REQUEST_COUNT.labels('POST', '/ask', '400').inc()
         return jsonify({'error': 'Query required'}), 400
     logger.info(f'AI Agent query: {query}')
     result = ai_agent(query)
-    REQUEST_COUNT.labels('POST', '/ask', '200').inc()
     return jsonify({'response': result})
 
 
