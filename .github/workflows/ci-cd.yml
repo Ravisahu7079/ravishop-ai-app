@@ -52,12 +52,28 @@ jobs:
           directory: .
           soft_fail: true
           skip_check: CKV_AWS_79,CKV_SECRET_6
-
+          
+  # Job 3b — Unit Tests
+  tests:
+    name: Unit Tests (pytest)
+    runs-on: ubuntu-latest
+    needs: gitleaks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Run tests
+        run: pytest -v
+        
   # Job 4 — Docker Build + Trivy + Grype
   build-and-scan:
     name:  Docker Build + Trivy + Grype
     runs-on: ubuntu-latest
-    needs: code-quality
+    needs: [code-quality, tests]
     steps:
       - uses: actions/checkout@v4
 
