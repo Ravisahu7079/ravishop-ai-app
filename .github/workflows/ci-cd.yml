@@ -65,7 +65,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install -r requirements.txt pytest
+        run: pip install --only-binary :all: -r requirements.txt pytest==9.2.0
       - name: Run tests
         run: pytest -v
         
