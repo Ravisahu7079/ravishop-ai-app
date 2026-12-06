@@ -25,4 +25,4 @@ ENV PYTHONPATH=/app
 EXPOSE 5000
 
 # App run karo
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "app:app"]
