@@ -65,7 +65,7 @@ def record_metrics(response):
     if start is not None:
         REQUEST_LATENCY.labels(endpoint).observe(time.perf_counter() - start)
     return response
-    
+
 
 @app.route('/health', methods=['GET'])
 def health():
