@@ -13,6 +13,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Baaki sab code copy karo
+# Non-root user banao (security)
+RUN useradd --create-home appuser && chown -R appuser:appuser /app
+USER appuser
 COPY . .
 
 # PYTHONPATH set karo
