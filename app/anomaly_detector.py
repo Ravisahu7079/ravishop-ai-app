@@ -37,7 +37,10 @@ def detect_anomaly():
     """AI se anomaly detect karo"""
     try:
         # Metrics fetch karo
-        error_rate = get_metrics("sum(ravishop_request_total{status='400'})")
+        error_rate = get_metrics(
+            'sum(rate(ravishop_request_total{status=~"4..|5.."}[5m]))'
+            ' / sum(rate(ravishop_request_total[5m]))'
+        )
         cpu_usage = get_metrics("rate(container_cpu_usage_seconds_total[5m])")
         latency = get_metrics(
             "histogram_quantile(0.95, rate(ravishop_request_latency_seconds_bucket[5m]))"
