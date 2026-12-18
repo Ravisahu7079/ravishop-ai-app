@@ -43,7 +43,7 @@ flowchart LR
         TF --> AN
     end
 
-    AN -->|deploy| EC2
+    AN -->|git clone and docker-compose build| EC2
 
     subgraph EC2["AWS EC2"]
         direction TB
@@ -53,7 +53,6 @@ flowchart LR
         HEAL -.->|restart if down| APP
     end
 
-    ECR -->|pull image| APP
     APP -->|AI requests| AI["AWS Bedrock Mantle"]
 
     subgraph MON["Monitoring"]
