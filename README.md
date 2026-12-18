@@ -62,7 +62,7 @@ flowchart LR
 
     APP -->|/metrics| PROM
     NE --> PROM
-    EC2 -->|logs and metrics| CW["CloudWatch"]
+    EC2 -.->|planned, agent config pending| CW["CloudWatch"]
 ```
 
 ## API endpoints
@@ -71,7 +71,7 @@ flowchart LR
 |----------|-------------|
 | `/health` | Health check |
 | `/` | Service info |
-| `/ask` | Ask the AI agent |
+| `/ask` | Ask the AI model |
 | `/debug` | AI error debugging |
 | `/infra/status` | Infrastructure status |
 | `/deploy/advice` | Deployment advice |
